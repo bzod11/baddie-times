@@ -169,6 +169,7 @@ td.r{white-space:nowrap}
 .asl-recent b{font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-right:.45rem}
 .asl-recent a,.asl-recent span{white-space:nowrap}
 .asl-recent a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--ink-2)}
+.asl-prac{list-style:none;margin:.5rem 0 0;padding:.4rem 0 0;border-top:1px dotted var(--rule);font:400 .78rem/1.5 var(--f-util);color:var(--ink-2)}.asl-prac-h{font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.68rem;color:var(--accent)}.asl-prac b{font-weight:700;letter-spacing:.04em;color:var(--ink);margin-right:.5rem}
 .asl-fine{margin-top:.45rem;font:400 .78rem/1.45 var(--f-util);color:var(--ink-2)}
 
 /* Syndicate setup */
@@ -996,6 +997,9 @@ svg.ic .cl{fill:var(--paper)}
         var ar=h("div"),ol=h("ol","asl-steps");arr(as.steps).forEach(function(t){ol.appendChild(h("li",null,t));});ar.appendChild(ol);
         if(as.hook)ar.appendChild(h("p","asl-hook",as.hook));
         if(as.tip)ar.appendChild(h("p","asl-fine",as.tip));
+        var pr=arr(as.practice).filter(function(x){return x&&x.gloss;}).slice(0,3);
+        if(pr.length){var pl=h("ul","asl-prac");pl.appendChild(h("li","asl-prac-h","Practice with signs you know"));
+          pr.forEach(function(x){var li=h("li");li.appendChild(h("b",null,x.gloss));if(x.english)li.appendChild(h("span",null,x.english));pl.appendChild(li);});ar.appendChild(pl);}
         ab.appendChild(ar);
         var rc=arr(as.recent).map(function(x){return typeof x==="string"?{sign:x}:x;}).filter(function(x){return x&&x.sign;}).slice(0,7);
         if(rc.length){var rr=h("p","asl-recent");rr.appendChild(h("b",null,"Last "+rc.length));
